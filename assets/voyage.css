@@ -1,0 +1,126 @@
+/* ===== HERO VOYAGE ===== */
+
+.voyage-hero {
+    background: linear-gradient(135deg, #0f0f0f, #2c2c2c);
+    color: #fff;
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.voyage-hero h1 {
+    font-size: 44px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.voyage-hero p {
+    font-size: 18px;
+    opacity: 0.85;
+}
+
+
+/* ===== CONTENEUR ===== */
+
+.voyage-container {
+    max-width: 1200px;
+    margin: 70px auto;
+    padding: 0 20px;
+}
+
+
+/* ===== GRID ===== */
+
+.voyage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+
+/* ===== CARD ===== */
+
+.voyage-card {
+    position: relative;
+    height: 260px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.voyage-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+
+/* IMAGE & VIDEO */
+
+.voyage-card img,
+.voyage-card video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ===== OVERLAY TEXTE ===== */
+
+.voyage-card .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.1));
+    display: flex;
+    align-items: flex-end;
+    padding: 18px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.voyage-card:hover .overlay {
+    opacity: 1;
+}
+
+.voyage-card .overlay span {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+/* ===== VIDEO CARD ===== */
+
+.voyage-card.video {
+    height: 280px;
+}
+
+
+/* ===== SECTION TEXTE ===== */
+
+.voyage-text {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.voyage-text h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.voyage-text p {
+    font-size: 16px;
+    color: #666;
+}
+
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+    .voyage-hero h1 {
+        font-size: 30px;
+    }
+    .voyage-card {
+        height: 220px;
+    }
+}

@@ -1,0 +1,113 @@
+/* ================= HEADER / MENU PRINCIPAL ================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* ===== LOGO / PHOTO ===== */
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #000;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.header-logo img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #000;
+}
+
+
+/* ===== MENU ===== */
+
+.header-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header-menu a {
+    position: relative;
+    text-decoration: none;
+    color: #000;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 6px 0;
+    transition: color 0.3s;
+}
+
+.header-menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #000;
+    transition: width 0.3s;
+}
+
+.header-menu a:hover::after {
+    width: 100%;
+}
+
+
+/* ===== BOUTON CONNEXION ===== */
+
+.header-btn {
+    padding: 8px 18px;
+    background: #000;
+    color: #fff !important;
+    border-radius: 20px;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.header-btn:hover {
+    background: #333;
+}
+
+.header-btn::after {
+    display: none;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+    .header-menu {
+        gap: 15px;
+    }
+    .header-menu a {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

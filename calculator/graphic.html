@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Calculatrice Graphique</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+    <main class="app">
+        <header>
+            <h1>Calculatrice graphique</h1>
+            <p>Entrez une expression en <code>x</code> (ex : <code>sin(x)</code>, <code>x^2 - 3*x + 2</code>)</p>
+        </header>
+
+        <section class="controls">
+            <div class="input-section">
+                <label class="expr">
+                    y = <input id="expr" placeholder="ex: sin(x) + 0.5 * x" value="sin(x)">
+                </label>
+                <div class="buttons">
+                    <button id="plotBtn">Tracer</button>
+                    <button id="clearBtn">Effacer tout</button>
+                    <button id="fitBtn">Ajuster</button>
+                    <button id="historyBtn">Historique</button>
+                    <button id="docBtn">Documentation</button>
+                </div>
+            </div>
+
+            <div class="zoomPan">
+                <button id="zoomIn">+</button>
+                <button id="zoomOut">−</button>
+                <button id="reset">Reset</button>
+            </div>
+
+            <div class="options">
+                <label><input type="checkbox" id="grid" checked> Grille</label>
+                <label><input type="checkbox" id="dots"> Points</label>
+                <label><input type="checkbox" id="lines" checked> Lignes</label>
+                <label><input type="checkbox" id="legend" checked> Légende</label>
+            </div>
+
+            <div class="status" id="status">Prêt</div>
+        </section>
+
+        <section class="canvas-wrap">
+            <canvas id="graph"></canvas>
+        </section>
+
+        <footer>
+            <small>Astuce : roulette pour zoom, glisser pour déplacer.</small>
+        </footer>
+    </main>
+
+    <!-- Modale d'historique -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="historyModal">&times;</span>
+            <h2>Historique des fonctions</h2>
+            <div id="historyList" class="history-list">
+                <!-- Les fonctions de l'historique apparaîtront ici -->
+            </div>
+            <div class="modal-actions">
+                <button id="clearHistoryBtn" class="btn-danger">Effacer l'historique</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale de documentation -->
+    <div id="docModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="docModal">&times;</span>
+            <h2>Documentation</h2>
+            <div class="doc-section">
+                <h3>Syntaxe des fonctions</h3>
+                <ul>
+                    <li><code>sin(x)</code> - Sinus</li>
+                    <li><code>cos(x)</code> - Cosinus</li>
+                    <li><code>tan(x)</code> - Tangente</li>
+                    <li><code>log(x)</code> - Logarithme naturel</li>
+                    <li><code>exp(x)</code> - Exponentielle</li>
+                    <li><code>sqrt(x)</code> - Racine carrée</li>
+                    <li><code>x^2</code> - Carré (ou <code>x**2</code>)</li>
+                    <li><code>abs(x)</code> - Valeur absolue</li>
+                </ul>
+            </div>
+            <div class="doc-section">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><strong>Zoom</strong> : Molette de la souris</li>
+                    <li><strong>Déplacement</strong> : Clic maintenu + glisser</li>
+                    <li><strong>Réinitialiser</strong> : Bouton "Reset"</li>
+                    <li><strong>Ajuster</strong> : Bouton "Ajuster" pour adapter la vue à toutes les fonctions</li>
+                </ul>
+            </div>
+            <div class="doc-section">
+                <h3>Fonctionnalités</h3>
+                <ul>
+                    <li>Tracer plusieurs fonctions simultanément</li>
+                    <li>Historique des fonctions tracées (bouton "Historique")</li>
+                    <li>Affichage des points ou des lignes séparément</li>
+                    <li>Légende avec couleurs</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="ok.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,298 @@
+/* Variables CSS */
+
+:root {
+    --primary-color: #4361ee;
+    --primary-dark: #3a56d4;
+    --secondary-color: #7209b7;
+    --accent-color: #4cc9f0;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    --success-color: #4bb543;
+    --warning-color: #ffcc00;
+    --danger-color: #dc3545;
+    --gray-light: #e9ecef;
+    --gray-medium: #adb5bd;
+    --gray-dark: #495057;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+
+/* Reset et styles de base */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--dark-color);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+}
+
+
+/* Menu flottant */
+
+.floating-menu {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    z-index: 1000;
+}
+
+.menu-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: white;
+    border: none;
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    transition: var(--transition);
+}
+
+.menu-icon:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: scale(1.05);
+}
+
+.menu-icon.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+
+/* Dropdown du menu */
+
+.menu-dropdown {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    padding: 10px;
+    min-width: 200px;
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-dropdown.active {
+    display: flex;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: none;
+    border: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.95rem;
+    color: var(--gray-dark);
+    text-align: left;
+}
+
+.menu-item:hover {
+    background: var(--gray-light);
+    color: var(--primary-color);
+}
+
+.menu-item.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.menu-item i {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+
+/* Conteneur des calculatrices */
+
+.calculator-container {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    flex: 1;
+    min-height: 600px;
+    transition: var(--transition);
+    margin-top: 10px;
+}
+
+.calculator-view {
+    display: none;
+    height: 100%;
+    width: 100%;
+}
+
+.calculator-view.active {
+    display: block;
+}
+
+
+/* Iframes */
+
+iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 600px;
+    border: none;
+}
+
+
+/* Mode combiné */
+
+.combined-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    height: 100%;
+    padding: 20px;
+}
+
+.calculator-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.calculator-panel h3 {
+    background: var(--primary-color);
+    color: white;
+    padding: 15px;
+    margin: 0;
+    text-align: center;
+    font-weight: 500;
+}
+
+.calculator-panel iframe {
+    flex: 1;
+    min-height: 500px;
+}
+
+
+/* Fermer le menu en cliquant à l'extérieur */
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    z-index: 999;
+    display: none;
+}
+
+.overlay.active {
+    display: block;
+}
+
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+    .combined-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .calculator-panel iframe {
+        min-height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        padding: 15px;
+        gap: 15px;
+    }
+    .floating-menu {
+        top: 15px;
+        left: 15px;
+    }
+    .calculator-container {
+        min-height: 500px;
+        margin-top: 5px;
+    }
+    iframe {
+        min-height: 500px;
+    }
+    .menu-dropdown {
+        min-width: 180px;
+    }
+    .menu-item {
+        font-size: 0.9rem;
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-container {
+        padding: 10px;
+    }
+    .floating-menu {
+        top: 10px;
+        left: 10px;
+    }
+    .menu-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+    .calculator-panel h3 {
+        font-size: 1rem;
+        padding: 12px;
+    }
+    .combined-grid {
+        padding: 15px;
+        gap: 15px;
+    }
+    .menu-dropdown {
+        min-width: 160px;
+    }
+}

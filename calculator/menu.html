@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculatrices Scientifique & Graphique</title>
+    <link rel="stylesheet" href="stylemenu.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <?php include "includes/header.php"; ?>
+
+    <div class="app-container">
+        <!-- Menu icône flottante -->
+        <div class="floating-menu">
+            <button class="menu-icon" id="menuIcon">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="menu-dropdown" id="menuDropdown">
+                <button class="menu-item active" data-mode="scientific">
+                    <i class="fas fa-square-root-alt"></i>
+                    <span>Scientifique</span>
+                </button>
+                <button class="menu-item" data-mode="graphic">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Graphique</span>
+                </button>
+                <button class="menu-item" data-mode="combined">
+                    <i class="fas fa-columns"></i>
+                    <span>Combiné</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Conteneur principal pour les calculatrices -->
+        <main class="calculator-container">
+            <div id="scientific-view" class="calculator-view active">
+                <iframe src="scientific.html" frameborder="0"></iframe>
+            </div>
+            <div id="graphic-view" class="calculator-view">
+                <iframe src="graphic.html" frameborder="0"></iframe>
+            </div>
+            <div id="combined-view" class="calculator-view">
+                <div class="combined-grid">
+                    <div class="calculator-panel">
+                        <h3>Calculatrice Scientifique</h3>
+                        <iframe src="scientific.html" frameborder="0"></iframe>
+                    </div>
+                    <div class="calculator-panel">
+                        <h3>Calculatrice Graphique</h3>
+                        <iframe src="graphic.html" frameborder="0"></iframe>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="menu.js"></script>
+</body>
+
+</html>
